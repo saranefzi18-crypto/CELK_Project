@@ -137,6 +137,14 @@ L'analyse des fichiers Logs a permis de :
 - Extraire et consulter les requêtes SQL présentes dans les fichiers Logs.
 - Regrouper les principales informations dans un Dashboard interactif pour faciliter la surveillance de l'application.
 
+## 9. Captures d'écran du projet
+
+## 9.1 Dashbord du projet
+
+Le Dashboard présente une vue globale de l'activité de l'application RH, avec les principales statistiques et visualisations.
+
+![alt text](screenshots/Dashbord.png)
+
 ## 9. Auteur
 
 Projet académique réalisé dans le cadre de l'atelier Bases de Données Avancées.
