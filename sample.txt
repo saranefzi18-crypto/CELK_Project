@@ -1,0 +1,15 @@
+2018-11-30 16:24:40.436 |HR-Application :FINE |HR-[MSC service thread 1-8]:admin@ALL:BasicStruct:com.HR-Application.arch.distributedcache.DistributedCacheBinder not found
+2018-11-30 16:24:42.276 |HR-Application :ERROR |HR-[MSC service thread 1-8]:admin@ALL:BasicStruct:
+java.lang.NoClassDefFoundError: org/apache/commons/httpclient/HttpException
+	at java.lang.Class.forName0(Native Method)
+	at java.lang.Class.forName(Class.java:190)
+	at com.HR-Application.arch.basicStruct.init.GeneralInitializer.A(Unknown Source)
+	at com.HR-Application.arch.basicStruct.init.GeneralInitializer.A(Unknown Source)
+	at com.HR-Application.arch.basicStruct.init.GeneralInitializer.loadAllClasses(Unknown Source)
+	at com.HR-Application.arch.basicStruct.init.GeneralInitializer.F(Unknown Source)
+	at com.HR-Application.arch.basicStruct.init.GeneralInitializer.loadAllClasses(Unknown Source)
+	at com.HR-Application.arch.security.authentication.AuthenticationFilter$1.run(Unknown Source)
+	at java.security.AccessController.doPrivileged(Native Method)
+	at javax.security.auth.Subject.doAs(Subject.java:356)
+	at com.HR-Application.arch.security.authentication.AuthenticationFilter.init(Unknown Source)
+	at org.apache.catalina.core.ApplicationFilterConfig.getFilter(ApplicationFilterConfig.java:447)

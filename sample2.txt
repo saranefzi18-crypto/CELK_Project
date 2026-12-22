@@ -1,0 +1,10 @@
+nov. 29, 2018 14:32:51:755 |HR-Application : INFO |Persistence-[http-/0.0.0.0:8080-1]: HR:admin@ALL: Result Size: 0
+nov. 29, 2018 14:32:51:767 |HR-Application : INFO |Persistence-[http-/0.0.0.0:8080-1]: HR:admin@ALL: Data Source: DataSource
+nov. 29, 2018 14:32:51:768 |HR-Application : INFO |Persistence-[http-/0.0.0.0:8080-1]: HR:admin@ALL: 
+The query before setting its parameters: 
+select T_.updatorUserId_, T_.groupName_, T_.weight_, T_.actionName_, T_.label_, T_.type_, T_.tabLabel_, T_.labelId_, T_.updateDate_, T_.helpDescription_, T_.creationDate_, T_.creatorUserId_, T_.mainEntityId_, T_.labelType_, T_.inCollection_, T_.accessPoint_, T_.className_, T_.language_, T_.usecaseName_, T_.pk_ from translator_UseCaseTranslation_ T_ where ((T_.groupName_ = ?) and ((T_.labelId_ = ?) and (((T_.actionName_ = ?) or (T_.actionName_ = ?)) and (((T_.className_ = ?) or (T_.className_ = ?)) and (((T_.inCollection_ = ?) or (T_.inCollection_ = ?)) and (((T_.labelType_ = ?) or (T_.labelType_ = ?)) and (((T_.language_ = ?) or (T_.language_ = ?)) and ((T_.usecaseName_ = ?) or (T_.usecaseName_ = ?))))))))) order by T_.weight_ desc
+nov. 29, 2018 14:32:51:770 |HR-Application : INFO |Persistence-[http-/0.0.0.0:8080-1]: HR:admin@ALL: Result Size: 0
+nov. 29, 2018 14:32:58:992 |HR-Application : INFO |Persistence-[http-/0.0.0.0:8080-2]: HR:admin@ALL: Data Source: DataSource
+nov. 29, 2018 14:32:58:993 |HR-Application : INFO |Persistence-[http-/0.0.0.0:8080-2]: HR:admin@ALL: 
+The query before setting its parameters: 
+select count(*) from menu_Menu_ T_ where (T_.name_ = ?)

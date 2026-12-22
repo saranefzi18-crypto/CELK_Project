@@ -1,0 +1,16 @@
+# Logstash generated data
+Logs/queue/
+Logs/dead_letter_queue/
+Logs/.lock
+Logs/uuid
+
+# Elasticsearch data
+data/
+
+# Temporary files
+*.tmp
+*.log.tmp
+
+# System files
+.DS_Store
+Thumbs.db

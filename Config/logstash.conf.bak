@@ -1,0 +1,73 @@
+input {
+  file {
+    path => "/usr/share/logstash/input_logs/**/*.log*"
+    start_position => "beginning"
+    sincedb_path => "/dev/null"
+    ignore_older => 3153600000
+    codec => multiline {
+      pattern => "^\S+\s+\d{1,2},\s+\d{4}\s"
+      negate => true
+      what => "previous"
+      auto_flush_interval => 60
+    }
+  }
+}
+
+filter {
+  grok {
+    match =>{ "message" => "(?m)^(?<month_fr>[^\s.,]+)\.?\s+(?<day>\d{1,2}),\s+(?<year>\d{4})\s+(?<time>\d{2}:\d{2}:\d{2}:\d{3})\s*\|(?<application>[^:|]*?)\s*:\s*(?<level>[A-Za-z]+)\s*\|(?<logger>[^\[]*?)-\[(?<thread>[^\]]*)\]:\s*(?<app_prefix>[^:\s]+):\s*(?:(?<user>[^:\s]+@[^:\s]+):)?\s*(?<details>.*)" }
+    tag_on_failure => ["grok_failure"]
+  }
+
+  if [month_fr] {
+    ruby {
+      code => '
+        m = event.get("month_fr").to_s.downcase
+        n = "01"
+        if m.start_with?("jan") then n = "01"
+        elsif m.start_with?("f") then n = "02"
+        elsif m.start_with?("mar") then n = "03"
+        elsif m.start_with?("avr") then n = "04"
+        elsif m.start_with?("mai") then n = "05"
+        elsif m.start_with?("juin") then n = "06"
+        elsif m.start_with?("juil") then n = "07"
+        elsif m.start_with?("ao") then n = "08"
+        elsif m.start_with?("sep") then n = "09"
+        elsif m.start_with?("oct") then n = "10"
+        elsif m.start_with?("nov") then n = "11"
+        elsif m.start_with?("d") then n = "12"
+        end
+        event.set("log_datetime", "#{event.get("year")}-#{n}-#{event.get("day")} #{event.get("time")}")
+      '
+    }
+    date {
+      match => ["log_datetime", "yyyy-MM-d HH:mm:ss:SSS"]
+      target => "@timestamp"
+    }
+  }
+
+  # إذا سطر ما طابقش الـ grok، نحاولو نخمّنو الـ level
+  if ![level] {
+    if [message] =~ /\bERROR\b/ { mutate { add_field => { "level" => "ERROR" } } }
+    else if [message] =~ /\bWARN/ { mutate { add_field => { "level" => "WARN" } } }
+    else { mutate { add_field => { "level" => "INFO" } } }
+  }
+  mutate { uppercase => ["level"] }
+
+  if [level] == "ERROR" { mutate { add_tag => ["error_log"] } }
+
+  # استخراج الـ SQL
+  grok {
+    match => { "message" => "(?i)(?<sql_query>\b(?:select\s.+?\sfrom|insert\s+into|update\s+\S+\s+set|delete\s+from)[^\n]*)" }
+    add_tag => ["sql_query"]
+    tag_on_failure => []
+  }
+}
+
+output {
+  elasticsearch {
+    hosts => ["http://elasticsearch:9200"]
+    index => "hr-logs"
+  }
+  stdout { codec => dots }
+}
